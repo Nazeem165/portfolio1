@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Engineer | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Proza+Libre:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5C842;
+    --hot-pink: #FF3CAC;
+    --cyan: #00F5FF;
+    --deep: #0A0A0F;
+    --card-bg: #0F0F1A;
+    --card-border: rgba(245,200,66,0.18);
+    --text-main: #F0EAD6;
+    --text-muted: #8A8070;
+    --gradient-main: linear-gradient(135deg, #FF3CAC 0%, #F5C842 50%, #00F5FF 100%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--deep); color: var(--text-main); font-family: 'Proza Libre', serif; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+  * { cursor: none; }
+  #cursor { width: 18px; height: 18px; border: 2px solid var(--gold); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: width 0.15s, height 0.15s, background 0.15s, border-color 0.15s; }
+  #cursor.hover { width: 36px; height: 36px; background: rgba(245,200,66,0.12); border-color: var(--hot-pink); }
+  #loader { position: fixed; inset: 0; background: #000; z-index: 9998; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; transition: opacity 0.8s ease, visibility 0.8s ease; }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 10vw, 96px); background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 6px; }
+  .loader-bar-wrap { width: 280px; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .loader-bar { height: 100%; background: var(--gradient-main); width: 0%; border-radius: 2px; animation: loadBar 2.2s ease forwards; }
+  @keyframes loadBar { to { width: 100%; } }
+  .loader-tag { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 3px; text-transform: uppercase; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 5%; background: rgba(10,10,15,0.88); backdrop-filter: blur(12px); border-bottom: 0.5px solid var(--card-border); }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.2s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  #hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 5% 80px; position: relative; overflow: hidden; }
+  #hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(245,200,66,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(245,200,66,0.04) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%); }
+  #hero::after { content: ''; position: absolute; bottom: -120px; left: 50%; transform: translateX(-50%); width: 700px; height: 700px; background: radial-gradient(ellipse, rgba(255,60,172,0.18) 0%, rgba(245,200,66,0.10) 40%, transparent 70%); pointer-events: none; }
+  .hero-tag { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--hot-pink); margin-bottom: 20px; opacity: 0; animation: fadeUp 0.8s 2.4s ease forwards; }
+  .hero-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 14vw, 160px); line-height: 0.88; letter-spacing: 4px; background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; opacity: 0; animation: fadeUp 0.9s 2.6s ease forwards; }
+  .hero-role { font-family: 'Bebas Neue', sans-serif; font-size: clamp(18px, 4vw, 38px); letter-spacing: 8px; color: var(--text-muted); margin-top: 12px; opacity: 0; animation: fadeUp 0.9s 2.8s ease forwards; }
+  .hero-desc { max-width: 520px; font-size: 15px; line-height: 1.8; color: var(--text-muted); margin: 28px auto 0; opacity: 0; animation: fadeUp 0.9s 3.0s ease forwards; }
+  .hero-cta { display: flex; gap: 16px; margin-top: 40px; flex-wrap: wrap; justify-content: center; opacity: 0; animation: fadeUp 0.9s 3.2s ease forwards; }
+  .btn-primary { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; padding: 14px 32px; background: var(--gold); color: #000; text-decoration: none; border: none; font-weight: 700; transition: transform 0.15s, box-shadow 0.2s; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(245,200,66,0.35); }
+  .btn-outline { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; padding: 13px 32px; border: 1px solid var(--card-border); color: var(--text-main); text-decoration: none; transition: border-color 0.2s, color 0.2s, transform 0.15s; }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+  .scroll-hint { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeUp 0.8s 3.4s ease forwards; }
+  .scroll-hint span { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 3px; color: var(--text-muted); text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 1.8s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.3; transform: scaleY(0.8); } 50% { opacity: 1; transform: scaleY(1); } }
+  section { padding: 100px 5%; max-width: 1200px; margin: 0 auto; }
+  .section-label { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--hot-pink); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+  .section-label::before { content: '//'; color: var(--gold); }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 7vw, 80px); letter-spacing: 2px; color: var(--text-main); line-height: 1; margin-bottom: 48px; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-text p { font-size: 16px; line-height: 1.9; color: var(--text-muted); margin-bottom: 20px; }
+  .about-text p strong { color: var(--gold); font-weight: 600; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stat-card { background: var(--card-bg); border: 0.5px solid var(--card-border); padding: 24px 20px; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--gradient-main); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .stat-card:hover { border-color: rgba(245,200,66,0.4); transform: translateY(-3px); }
+  .stat-card:hover::before { transform: scaleX(1); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--gold); line-height: 1; }
+  .stat-label { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-top: 6px; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .skill-card { background: var(--card-bg); border: 0.5px solid var(--card-border); padding: 28px 24px; transition: border-color 0.2s, transform 0.2s; }
+  .skill-card:hover { border-color: rgba(0,245,255,0.35); transform: translateY(-4px); }
+  .skill-cat { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
+  .skill-name { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; color: var(--text-main); margin-bottom: 16px; }
+  .skill-bar-bg { height: 3px; background: rgba(255,255,255,0.06); position: relative; margin-bottom: 8px; }
+  .skill-bar { height: 100%; background: var(--gradient-main); width: 0%; transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .skill-pct { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--text-muted); text-align: right; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .skill-tag { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 1px; padding: 4px 10px; border: 0.5px solid rgba(245,200,66,0.2); color: var(--text-muted); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  .project-card { background: var(--card-bg); border: 0.5px solid var(--card-border); overflow: hidden; transition: transform 0.2s, border-color 0.2s; position: relative; }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(255,60,172,0.4); }
+  .project-thumb { height: 140px; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 60px; position: relative; overflow: hidden; }
+  .project-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, var(--card-bg)); }
+  .project-body { padding: 24px; }
+  .project-mission { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--hot-pink); margin-bottom: 8px; }
+  .project-title { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 1px; color: var(--text-main); margin-bottom: 10px; }
+  .project-desc { font-size: 13px; line-height: 1.7; color: var(--text-muted); margin-bottom: 18px; }
+  .project-footer { display: flex; justify-content: space-between; align-items: center; border-top: 0.5px solid var(--card-border); padding-top: 14px; }
+  .project-stack { display: flex; gap: 6px; flex-wrap: wrap; }
+  .stack-chip { font-family: 'Share Tech Mono', monospace; font-size: 8px; letter-spacing: 1px; padding: 3px 8px; background: rgba(245,200,66,0.08); border: 0.5px solid rgba(245,200,66,0.18); color: var(--gold); }
+  .project-link { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--cyan); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+  .project-link:hover { color: var(--gold); }
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(to bottom, var(--gold), var(--hot-pink), transparent); }
+  .timeline-item { position: relative; margin-bottom: 52px; opacity: 0; transform: translateX(-20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot { position: absolute; left: -37px; top: 6px; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 12px rgba(245,200,66,0.6); }
+  .timeline-date { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--hot-pink); margin-bottom: 8px; }
+  .timeline-role { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 1px; color: var(--text-main); }
+  .timeline-company { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--gold); margin: 4px 0 14px; text-transform: uppercase; }
+  .timeline-desc { font-size: 14px; line-height: 1.8; color: var(--text-muted); max-width: 600px; }
+  .timeline-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .timeline-chip { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 1px; padding: 4px 10px; border: 0.5px solid rgba(0,245,255,0.2); color: var(--cyan); }
+  .achievements-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .achievement-card { background: var(--card-bg); border: 0.5px solid var(--card-border); padding: 28px 22px; text-align: center; position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
+  .achievement-card:hover { transform: translateY(-4px); border-color: rgba(245,200,66,0.4); }
+  .achievement-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+  .achievement-title { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px; color: var(--text-main); margin-bottom: 6px; }
+  .achievement-desc { font-size: 12px; line-height: 1.6; color: var(--text-muted); }
+  .achievement-badge { position: absolute; top: 14px; right: 14px; font-family: 'Share Tech Mono', monospace; font-size: 8px; letter-spacing: 1px; padding: 3px 8px; background: rgba(245,200,66,0.1); border: 0.5px solid rgba(245,200,66,0.3); color: var(--gold); text-transform: uppercase; }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-intro { font-size: 16px; line-height: 1.9; color: var(--text-muted); margin-bottom: 32px; }
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+  .contact-link { display: flex; align-items: center; gap: 16px; text-decoration: none; padding: 16px 20px; background: var(--card-bg); border: 0.5px solid var(--card-border); transition: border-color 0.2s, transform 0.15s; color: var(--text-main); }
+  .contact-link:hover { border-color: rgba(245,200,66,0.5); transform: translateX(6px); }
+  .contact-link-icon { width: 36px; height: 36px; background: rgba(245,200,66,0.08); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; font-family: 'Share Tech Mono', monospace; color: var(--gold); }
+  .contact-link-label { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+  .contact-link-val { font-size: 14px; color: var(--text-main); margin-top: 3px; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); }
+  .form-input, .form-textarea { background: var(--card-bg); border: 0.5px solid var(--card-border); color: var(--text-main); font-family: 'Proza Libre', serif; font-size: 14px; padding: 14px 16px; outline: none; transition: border-color 0.2s; resize: none; }
+  .form-input:focus, .form-textarea:focus { border-color: rgba(245,200,66,0.5); }
+  .form-textarea { min-height: 120px; }
+  .form-submit { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; padding: 16px; background: var(--gradient-main); color: #000; border: none; font-weight: 700; transition: opacity 0.2s, transform 0.15s; }
+  .form-submit:hover { opacity: 0.88; transform: translateY(-2px); }
+  footer { border-top: 0.5px solid var(--card-border); padding: 40px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-copy { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 4px; background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 9997; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.025) 2px, rgba(0,0,0,0.025) 4px); pointer-events: none; }
+  @media (max-width: 768px) { .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 40px; } .nav-links { display: none; } .hero-name { font-size: clamp(52px, 18vw, 90px); } }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<div id="loader">
+  <div class="loader-logo">LOADING...</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-tag">Initializing QA Protocol — Stand By</div>
+</div>
+
+<nav>
+  <div class="nav-logo">QA.EXE</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Arsenal</a></li>
+    <li><a href="#projects">Missions</a></li>
+    <li><a href="#experience">Story</a></li>
+    <li><a href="#achievements">Unlocked</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-tag">// Player One Has Entered The Game</p>
+  <h1 class="hero-name">YOUR<br>NAME</h1>
+  <p class="hero-role">QA Engineer</p>
+  <p class="hero-desc">Breaking software so users don't have to. I find the bugs before the bugs find you — armed with test scripts, sharp eyes, and zero tolerance for broken builds.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View Missions</a>
+    <a href="#contact" class="btn-outline">Recruit Me</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">Player Profile</p>
+  <h2 class="section-title reveal">About<br>Me</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <strong>QA Engineer</strong> with a passion for making software bulletproof. Like a skilled operative in the field, I infiltrate every build — hunting edge cases, exploiting weak points, and ensuring every release is mission-ready.</p>
+      <p>From <strong>manual exploratory testing</strong> to building robust <strong>automation frameworks</strong>, I cover the full quality spectrum. I write test plans like storylines and execute them like a speedrunner chasing perfection.</p>
+      <p>Whether it's API testing, regression suites, or performance benchmarks — <strong>no bug escapes my radar.</strong></p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Bugs Crushed Daily</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years in the Field</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">99%</div>
+        <div class="stat-label">Test Coverage Goal</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Prod Incidents on Watch</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">Loadout</p>
+  <h2 class="section-title reveal">The<br>Arsenal</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-cat">Testing Type</div>
+      <div class="skill-name">Manual Testing</div>
+      <div class="skill-bar-bg"><div class="skill-bar" data-width="95"></div></div>
+      <div class="skill-pct">95%</div>
+      <div class="skill-tags"><span class="skill-tag">Exploratory</span><span class="skill-tag">Regression</span><span class="skill-tag">UAT</span><span class="skill-tag">Smoke</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Automation</div>
+      <div class="skill-name">Selenium / Cypress</div>
+      <div class="skill-bar-bg"><div class="skill-bar" data-width="85"></div></div>
+      <div class="skill-pct">85%</div>
+      <div class="skill-tags"><span class="skill-tag">Selenium</span><span class="skill-tag">Cypress</span><span class="skill-tag">TestNG</span><span class="skill-tag">JUnit</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">API Testing</div>
+      <div class="skill-name">Postman / REST</div>
+      <div class="skill-bar-bg"><div class="skill-bar" data-width="90"></div></div>
+      <div class="skill-pct">90%</div>
+      <div class="skill-tags"><span class="skill-tag">Postman</span><span class="skill-tag">REST Assured</span><span class="skill-tag">Swagger</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Performance</div>
+      <div class="skill-name">JMeter / Load</div>
+      <div class="skill-bar-bg"><div class="skill-bar" data-width="78"></div></div>
+      <div class="skill-pct">78%</div>
+      <div class="skill-tags"><span class="skill-tag">JMeter</span><span class="skill-tag">Gatling</span><span class="skill-tag">Load Testing</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">DevOps / CI-CD</div>
+      <div class="skill-name">CI / CD Pipeline</div>
+      <div class="skill-bar-bg"><div class="skill-bar" data-width="80"></div></div>
+      <div class="skill-pct">80%</div>
+      <div class="skill-tags"><span class="skill-tag">Jenkins</span><span class="skill-tag">GitHub Actions</span><span class="skill-tag">Docker</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Management</div>
+      <div class="skill-name">Test Management</div>
+      <div class="skill-bar-bg"><div class="skill-bar" data-width="88"></div></div>
+      <div class="skill-pct">88%</div>
+      <div class="skill-tags"><span class="skill-tag">Jira</span><span class="skill-tag">TestRail</span><span class="skill-tag">Zephyr</span><span class="skill-tag">Confluence</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">Field Operations</p>
+  <h2 class="section-title reveal">Completed<br>Missions</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background: linear-gradient(135deg, #0A0A1A, #1a0a2a);">
+        <span style="background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; position: relative; z-index:1; font-family: 'Bebas Neue';">QA</span>
+      </div>
+      <div class="project-body">
+        <div class="project-mission">// Mission 01</div>
+        <div class="project-title">E-Commerce Test Suite</div>
+        <p class="project-desc">Built a full end-to-end automation framework for a high-traffic e-commerce platform. Reduced regression time from 8 hours to 45 minutes.</p>
+        <div class="project-footer">
+          <div class="project-stack"><span class="stack-chip">Selenium</span><span class="stack-chip">TestNG</span><span class="stack-chip">Jenkins</span></div>
+          <a href="#" class="project-link">View →</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background: linear-gradient(135deg, #0A1a0A, #0a1a1a);">
+        <span style="background: linear-gradient(135deg, #00F5FF, #3CF58F); -webkit-background-clip: text; -webkit-text-fill-color: transparent; position: relative; z-index:1; font-family: 'Bebas Neue';">API</span>
+      </div>
+      <div class="project-body">
+        <div class="project-mission">// Mission 02</div>
+        <div class="project-title">API Validation Framework</div>
+        <p class="project-desc">Designed a REST API testing framework with Postman and Newman. Integrated with CI/CD for automated nightly runs with full HTML reports.</p>
+        <div class="project-footer">
+          <div class="project-stack"><span class="stack-chip">Postman</span><span class="stack-chip">Newman</span><span class="stack-chip">GitHub Actions</span></div>
+          <a href="#" class="project-link">View →</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background: linear-gradient(135deg, #1a0a0a, #2a0a1a);">
+        <span style="background: linear-gradient(135deg, #FF3CAC, #FF8C42); -webkit-background-clip: text; -webkit-text-fill-color: transparent; position: relative; z-index:1; font-family: 'Bebas Neue';">PERF</span>
+      </div>
+      <div class="project-body">
+        <div class="project-mission">// Mission 03</div>
+        <div class="project-title">Load Test Campaign</div>
+        <p class="project-desc">Stress-tested a fintech app under 10,000 concurrent users. Identified memory leaks and reduced average response time by 40%.</p>
+        <div class="project-footer">
+          <div class="project-stack"><span class="stack-chip">JMeter</span><span class="stack-chip">Grafana</span><span class="stack-chip">AWS</span></div>
+          <a href="#" class="project-link">View →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">Campaign Progress</p>
+  <h2 class="section-title reveal">Story<br>Mode</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2023 — Present</div>
+      <div class="timeline-role">Senior QA Engineer</div>
+      <div class="timeline-company">// Your Company · Full-Time</div>
+      <p class="timeline-desc">Lead the QA strategy for multiple product squads. Own the automation roadmap, mentor junior testers, and champion shift-left testing practices across the org.</p>
+      <div class="timeline-chips"><span class="timeline-chip">Cypress</span><span class="timeline-chip">Agile</span><span class="timeline-chip">BDD</span><span class="timeline-chip">Leadership</span></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2021 — 2023</div>
+      <div class="timeline-role">QA Engineer</div>
+      <div class="timeline-company">// Previous Company · Full-Time</div>
+      <p class="timeline-desc">Executed manual and automated testing across web and mobile platforms. Built Postman collections for API sanity checks integrated into Jenkins pipeline.</p>
+      <div class="timeline-chips"><span class="timeline-chip">Selenium</span><span class="timeline-chip">Postman</span><span class="timeline-chip">Jenkins</span><span class="timeline-chip">JIRA</span></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2020 — 2021</div>
+      <div class="timeline-role">QA Trainee</div>
+      <div class="timeline-company">// First Company · Internship</div>
+      <p class="timeline-desc">Wrote detailed test cases, performed exploratory testing, and logged defects with precision. Learned the full QA craft inside a fast-moving product team.</p>
+      <div class="timeline-chips"><span class="timeline-chip">Manual Testing</span><span class="timeline-chip">TestRail</span><span class="timeline-chip">Bug Reporting</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label reveal">Trophy Room</p>
+  <h2 class="section-title reveal">Achievements<br>Unlocked</h2>
+  <div class="achievements-grid">
+    <div class="achievement-card reveal">
+      <span class="achievement-badge">Gold</span>
+      <span class="achievement-icon">🏆</span>
+      <div class="achievement-title">Zero Bug Escape</div>
+      <p class="achievement-desc">Maintained zero critical bugs reaching production for 6 consecutive sprints.</p>
+    </div>
+    <div class="achievement-card reveal">
+      <span class="achievement-badge">Silver</span>
+      <span class="achievement-icon">⚡</span>
+      <div class="achievement-title">Speed Runner</div>
+      <p class="achievement-desc">Cut regression testing time by 80% through smart automation architecture.</p>
+    </div>
+    <div class="achievement-card reveal">
+      <span class="achievement-badge">Gold</span>
+      <span class="achievement-icon">🔍</span>
+      <div class="achievement-title">Bug Hunter</div>
+      <p class="achievement-desc">Discovered 500+ defects across projects with 85% critical severity rate.</p>
+    </div>
+    <div class="achievement-card reveal">
+      <span class="achievement-badge">Platinum</span>
+      <span class="achievement-icon">🎯</span>
+      <div class="achievement-title">Coverage King</div>
+      <p class="achievement-desc">Achieved 97% test coverage on a legacy codebase with zero prior test suite.</p>
+    </div>
+    <div class="achievement-card reveal">
+      <span class="achievement-badge">Silver</span>
+      <span class="achievement-icon">🤝</span>
+      <div class="achievement-title">Team Player</div>
+      <p class="achievement-desc">Mentored 3 junior QA engineers from entry-level to mid-level in a year.</p>
+    </div>
+    <div class="achievement-card reveal">
+      <span class="achievement-badge">Bronze</span>
+      <span class="achievement-icon">📜</span>
+      <div class="achievement-title">Certified Pro</div>
+      <p class="achievement-desc">ISTQB Foundation and Advanced Level certified. Always leveling up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal">Comms Channel</p>
+  <h2 class="section-title reveal">Let's<br>Connect</h2>
+  <div class="contact-wrap">
+    <div class="reveal">
+      <p class="contact-intro">Open to new missions, freelance contracts, and full-time roles. If you need a sharp QA mind on your team — drop a message. I respond fast.</p>
+      <div class="contact-links">
+        <a href="mailto:your@email.com" class="contact-link">
+          <div class="contact-link-icon">@</div>
+          <div><div class="contact-link-label">Email</div><div class="contact-link-val">your@email.com</div></div>
+        </a>
+        <a href="https://linkedin.com/in/yourname" target="_blank" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          <div><div class="contact-link-label">LinkedIn</div><div class="contact-link-val">linkedin.com/in/yourname</div></div>
+        </a>
+        <a href="https://github.com/yourname" target="_blank" class="contact-link">
+          <div class="contact-link-icon">gh</div>
+          <div><div class="contact-link-label">GitHub</div><div class="contact-link-val">github.com/yourname</div></div>
+        </a>
+        <a href="#" class="contact-link">
+          <div class="contact-link-icon">📍</div>
+          <div><div class="contact-link-label">Location</div><div class="contact-link-val">Chennai, Tamil Nadu, India</div></div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-input" placeholder="John Doe"></div>
+      <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="john@example.com"></div>
+      <div class="form-group"><label class="form-label">Subject</label><input type="text" class="form-input" placeholder="Let's work together"></div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Tell me about the mission..."></textarea></div>
+      <button class="form-submit">Transmit Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2025 · Crafted with precision · All bugs found</div>
+  <div class="footer-logo">QA.EXE</div>
+  <div class="footer-copy">Chennai, India · Open to Work</div>
+</footer>
+
+<script>
+  window.addEventListener('load', () => {
+    setTimeout(() => { document.getElementById('loader').classList.add('hidden'); }, 2600);
+  });
+
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .skill-card, .project-card, .stat-card, .achievement-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-bar').forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-card').forEach(c => barObserver.observe(c));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : ''; });
+  });
+</script>
+</body>
+</html>
